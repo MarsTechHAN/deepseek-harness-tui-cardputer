@@ -856,7 +856,9 @@ impl Scr {
         let ring = right;
         let ring_w = dw(&ring);
         s.push_str("\x1b[1;33m> \x1b[0m");
-        let avail = self.cols.saturating_sub(2 + if ring_w > 0 { ring_w + 1 } else { 0 });
+        // Leave one cell for the input cursor so it never sits on the last
+        // typed character when the line reaches the right edge.
+        let avail = self.cols.saturating_sub(3 + if ring_w > 0 { ring_w + 1 } else { 0 });
         let cur = self.cursor.min(self.input.len());
         // One-line input window around the cursor: fill backwards for context,
         // then forwards, and spend one cell per "…" marker when either side is
